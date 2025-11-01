@@ -1,0 +1,30 @@
+services:
+  postgres-db:
+    image: postgres:15
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+    logging:
+      driver: "none"
+    healthcheck:
+        test: ["CMD-SHELL", "pg_isready"]
+        interval: 5s
+        timeout: 5s
+        retries: 10
+
+  app:
+    build: ./app
+    command: python main.py
+    env_file:
+      - .env
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    volumes:
+      - ./app:/app
+
+volumes:
+  postgres_data:

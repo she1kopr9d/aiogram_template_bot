@@ -1,0 +1,10 @@
+aiogram==3.20.0
+alembic
+asyncpg
+pydantic
+pydantic[email]
+pydantic-settings
+psycopg
+psycopg-binary
+pytest
+sqlalchemy

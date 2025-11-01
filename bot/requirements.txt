@@ -1,0 +1,14 @@
+aiogram==3.20.0
+faststream
+faststream[rabbit]
+httpx
+pydantic
+pydantic[email]
+pydantic-settings
+pytest
+fastapi
+pandas
+ccxt
+pyarrow
+fastparquet
+tenacity
